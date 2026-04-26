@@ -4,6 +4,7 @@ import Login from './pages/Login'
 import MapPage from './pages/MapPage'
 import Profile from './pages/Profile'
 import FeedPage from "./pages/FeedPage"; // adjust path as needed
+import Notifications from "./pages/Notifications";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/map" element={<MapPage />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/feed" element={<FeedPage />} />
+        <Route path="/notifications" element={<Notifications />} />
       </Routes>
     </BrowserRouter>
   )
