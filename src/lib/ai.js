@@ -1,5 +1,4 @@
-console.log("KEY:", import.meta.env.VITE_GROQ_API_KEY?.slice(0, 10));
-const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
+import { getLlmResponse } from "../services/openai";
 
 function buildPrompt(drops) {
   if (!drops || drops.length === 0) {
@@ -55,39 +54,22 @@ Return ONLY valid JSON, no markdown, no explanation, no extra text:
 
 export async function analyzeLocation(drops) {
   try {
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${GROQ_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
-        max_tokens: 400,
-        messages: [
-          { role: "user", content: buildPrompt(drops) }
-        ]
-      })
+    const prompt = buildPrompt(drops);
+    const text = await getLlmResponse(prompt, {
+      model: "gpt-4o-mini",
+      maxTokens: 400,
+      temperature: 0.7,
     });
 
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
-    }
-
-    const data = await response.json();
-    const text = data.choices?.[0]?.message?.content || "";
-
     const clean = text.replace(/```json|```/g, "").trim();
-    const parsed = JSON.parse(clean);
-
-    return parsed;
+    return JSON.parse(clean);
   } catch (err) {
     console.error("analyzeLocation error:", err);
     return {
       mode: "empty",
       headline: "Couldn't read this place right now.",
       body: "Drop a song and help define its sound.",
-      recommendation: null
+      recommendation: null,
     };
   }
 }
