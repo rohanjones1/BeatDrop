@@ -1,4 +1,3 @@
-console.log("KEY:", import.meta.env.VITE_GROQ_API_KEY?.slice(0, 10));
 const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 
 function buildPrompt(drops) {

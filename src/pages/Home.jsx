@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { db } from "../firebase";
 import { collection, onSnapshot } from "firebase/firestore";
+import { timeAgo } from "../utils/time";
 import "./Home.css";
 
 function Particle({ x, y, note, delay, duration, color }) {
@@ -67,11 +68,7 @@ const CARD_POSITIONS = [
 function formatTime(timestamp) {
   if (!timestamp) return "just now";
   const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-  const diff = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (diff < 60) return "just now";
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  return `${Math.floor(diff / 86400)}d ago`;
+  return timeAgo(date);
 }
 
 export default function Home() {

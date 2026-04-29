@@ -1,22 +1,9 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg: #1a1410;
-  --surface: rgba(255,235,200,0.04);
-  --border: rgba(255,220,160,0.1);
-  --text: #f0e8d8;
-  --muted: rgba(240,232,216,0.5);
-  --accent1: #c9a96e;
-  --accent2: #d4956a;
-  --accent3: #a8b89a;
-}
-
 .sb-home {
   position: relative;
   width: 100%;
   min-height: 100vh;
   background: var(--bg);
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-body);
   color: var(--text);
   overflow: hidden;
   cursor: default;
@@ -60,7 +47,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent1);
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-body);
 }
 
 /* Click ripple - outside overflow:hidden so it's always visible */
@@ -243,7 +230,7 @@
   padding: 13px 32px;
   background: linear-gradient(135deg, var(--accent1), var(--accent2));
   color: #1a1410;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 700;
   border-radius: 50px;
@@ -273,7 +260,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 600;
   border-radius: 50px;
