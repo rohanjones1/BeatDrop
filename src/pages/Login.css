@@ -1,18 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 .login-bg {
   min-height: 100vh;
-  background: #0a0a0f;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   overflow: hidden;
   position: relative;
 }
@@ -25,7 +17,7 @@
   left: -10%;
   width: 60%;
   height: 60%;
-  background: radial-gradient(ellipse, rgba(220, 60, 60, 0.12) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -36,7 +28,7 @@
   right: -10%;
   width: 60%;
   height: 60%;
-  background: radial-gradient(ellipse, rgba(100, 60, 200, 0.1) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -48,9 +40,9 @@
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50%, #1a1a1a 0%, #0d0d0d 100%);
+  background: radial-gradient(circle at 50%, var(--surface) 0%, var(--bg) 100%);
   animation: spin 12s linear infinite;
-  box-shadow: 0 0 80px rgba(220, 60, 60, 0.15);
+  box-shadow: 0 0 80px rgba(201,168,76,0.12);
   opacity: 0.6;
 }
 
@@ -63,8 +55,8 @@
     circle at center,
     transparent 0px,
     transparent 8px,
-    rgba(255,255,255,0.03) 8px,
-    rgba(255,255,255,0.03) 9px
+    rgba(201,168,76,0.03) 8px,
+    rgba(201,168,76,0.03) 9px
   );
 }
 
@@ -76,7 +68,7 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #c0392b, #8e1a0e);
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,7 +80,7 @@
 .vinyl-groove {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.04);
 }
 .vinyl-groove { inset: 60px; }
 .vinyl-groove.v2 { inset: 100px; }
@@ -103,7 +95,7 @@
 .note {
   position: fixed;
   font-size: 1.4rem;
-  color: rgba(255, 255, 255, 0.08);
+  color: rgba(201,168,76,0.08);
   animation: floatUp 8s ease-in-out infinite;
   pointer-events: none;
   user-select: none;
@@ -125,10 +117,9 @@
 .login-card {
   position: relative;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 48px 44px;
   width: 100%;
   max-width: 420px;
@@ -159,16 +150,16 @@
 }
 
 .login-header h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text);
   letter-spacing: -0.5px;
   margin-bottom: 8px;
 }
 
 .login-header p {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--muted);
   font-size: 0.875rem;
   font-weight: 300;
   letter-spacing: 0.3px;
@@ -181,24 +172,24 @@
 
 .login-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 14px 18px;
   font-size: 0.9rem;
-  font-family: 'DM Sans', sans-serif;
-  color: #fff;
+  font-family: var(--font-body);
+  color: var(--text);
   outline: none;
   transition: border-color 0.2s, background 0.2s;
 }
 
 .login-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--muted);
 }
 
 .login-input:focus {
-  border-color: rgba(220, 60, 60, 0.6);
-  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(201,168,76,0.5);
+  background: var(--surface2);
 }
 
 /* Buttons */
@@ -206,12 +197,12 @@
   width: 100%;
   margin-top: 8px;
   padding: 14px;
-  background: linear-gradient(135deg, #c0392b, #96281b);
+  background: linear-gradient(135deg, #c9a84c, #8a6010);
   border: none;
-  border-radius: 12px;
-  color: #fff;
+  border-radius: var(--radius-sm);
+  color: #0a0700;
   font-size: 0.95rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
   cursor: pointer;
   letter-spacing: 0.3px;
@@ -233,7 +224,7 @@
   align-items: center;
   gap: 12px;
   margin: 22px 0;
-  color: rgba(255,255,255,0.2);
+  color: var(--muted);
   font-size: 0.8rem;
   letter-spacing: 0.5px;
 }
@@ -243,19 +234,19 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(255,255,255,0.08);
+  background: var(--border);
 }
 
 /* Google button */
 .btn-google {
   width: 100%;
   padding: 13px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  color: rgba(255,255,255,0.85);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
   font-size: 0.9rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
   cursor: pointer;
   display: flex;
@@ -266,7 +257,7 @@
 }
 
 .btn-google:hover {
-  background: rgba(255,255,255,0.11);
+  background: rgba(201,168,76,0.08);
   transform: translateY(-1px);
 }
 
@@ -279,11 +270,11 @@
   text-align: center;
   margin-top: 24px;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--muted);
 }
 
 .signup-text a {
-  color: #e05555;
+  color: var(--gold);
   text-decoration: none;
   font-weight: 500;
 }
@@ -293,9 +284,94 @@
 }
 
 .error-text {
-  color: #e05555;
+  color: var(--error);
   font-size: 0.82rem;
   text-align: center;
   margin-bottom: 10px;
   animation: fadeUp 0.3s ease both;
 }
+
+/* Login page decorative elements */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-top-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.mini-vinyl {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.mini-vinyl-hole {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+}
+
+.brand-line {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+  margin-bottom: 12px;
+}
+
+/* Figure / illustration */
+.figure-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 5vw;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.figure-svg {
+  width: 200px;
+  height: auto;
+  opacity: 0.18;
+}
+
+.figure-spotlight {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 100px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+
+.fnote {
+  position: fixed;
+  color: rgba(201,168,76,0.06);
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: floatUp 10s ease-in-out infinite;
+}
+
+.fnote-0 { left: 10%; top: 20%; animation-delay: 0s; }
+.fnote-1 { left: 20%; top: 60%; animation-delay: 1.5s; }
+.fnote-2 { right: 15%; top: 25%; animation-delay: 3s; }
+.fnote-3 { right: 25%; top: 70%; animation-delay: 2s; }
+.fnote-4 { left: 35%; top: 80%; animation-delay: 4s; }
+.fnote-5 { right: 35%; top: 40%; animation-delay: 1s; }

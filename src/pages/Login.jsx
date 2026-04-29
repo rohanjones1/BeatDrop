@@ -46,6 +46,10 @@ function Login() {
           createdAt: serverTimestamp(),
           dropsCount: 0,
           lastDropDate: null,
+          following: [],
+          songs: [],
+          bio: '',
+          photoURL: null,
         });
 
         // Reserve username
@@ -79,7 +83,13 @@ function Login() {
       // If first time Google sign-in, create their user doc
       const userSnap = await getDoc(doc(db, 'users', user.uid));
       if (!userSnap.exists()) {
-        const generatedUsername = user.displayName?.replace(/\s/g, '').toLowerCase() || `user_${user.uid.slice(0, 6)}`;
+        let generatedUsername = user.displayName?.replace(/\s/g, '').toLowerCase() || `user_${user.uid.slice(0, 6)}`;
+
+        const usernameSnap = await getDoc(doc(db, 'usernames', generatedUsername));
+        if (usernameSnap.exists()) {
+          generatedUsername = `${generatedUsername}_${user.uid.slice(0, 6)}`;
+        }
+
         await setDoc(doc(db, 'users', user.uid), {
           uid: user.uid,
           username: user.displayName || generatedUsername,
@@ -88,12 +98,16 @@ function Login() {
           createdAt: serverTimestamp(),
           dropsCount: 0,
           lastDropDate: null,
+          following: [],
+          songs: [],
+          bio: '',
+          photoURL: null,
         });
         await setDoc(doc(db, 'usernames', generatedUsername), { uid: user.uid });
       }
 
       navigate('/profile');
-    } catch (err) {
+    } catch {
       setError('Google sign-in failed. Please try again.');
     } finally {
       setLoading(false);
